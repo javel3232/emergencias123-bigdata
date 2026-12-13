@@ -1,0 +1,16 @@
+# Proyecto final – Emergencias 123 Bogotá
+# En Google Colab y Databricks la mayoría ya viene instalada; el notebook instala lo que falte.
+pyspark>=4.0,<4.1
+delta-spark>=4.0,<4.1
+pandas>=2.0
+polars>=1.0
+pyarrow>=14.0
+numpy>=1.26
+plotly>=5.20
+ipywidgets>=8.0
+matplotlib>=3.8
+psutil>=5.9
+requests>=2.31
+beautifulsoup4>=4.12
+xlsxwriter>=3.1
+openpyxl>=3.1
