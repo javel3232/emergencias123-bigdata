@@ -39,10 +39,21 @@ Portal datos abiertos (API CKAN)
 3. Importa el notebook (Workspace → Import), conéctalo a **Serverless** y ejecuta **Run all**.
 4. El notebook detecta el entorno, lee el CSV del Volume y omite `cache()` y `sparkContext`.
 
-### Ejecución local
-`pip install -r requirements.txt` y abre el notebook con Jupyter (Java 17+ instalado para Spark).
+### Instalación de librerías y ejecución local
+```bash
+git clone https://github.com/javel3232/emergencias123-bigdata.git
+cd emergencias123-bigdata
+pip install -r requirements.txt      # pyspark, delta-spark, pandas, polars, plotly, ipywidgets, etc.
+jupyter notebook notebooks/Proyecto_Final_Emergencias123.ipynb
+```
+Requiere Java 17 o superior para Spark. En Colab y Databricks no hace falta instalar nada a mano: el notebook instala lo que le falte.
 
 ## Justificación técnica de las optimizaciones (medidas, 2,34 M filas)
+
+**Por qué broadcast:** cada llamada se cruza con dos tablas de referencia diminutas (20 localidades y 47 tipos de incidente). Con un join normal Spark reparte (shuffle) la tabla grande por la red; con `broadcast` copia la tabla pequeña a cada ejecutor y el join se resuelve localmente, sin mover la tabla grande. El plan de ejecución lo confirma (`BroadcastHashJoin` frente a `SortMergeJoin`).
+
+**Cómo se particionó:** los datos procesados se guardan en Parquet particionado por `anio` y `mes`, porque las consultas del dashboard filtran por periodo y así Spark lee solo las carpetas necesarias. Se descartó particionar también por localidad (459 archivos de 16 KB, 2,5× más lento). En memoria se usan 6 particiones de shuffle (3× los núcleos) en lugar de las 200 por defecto.
+
 
 | Técnica | Antes | Después | Decisión |
 |---|---|---|---|
@@ -66,11 +77,13 @@ Con el volumen actual, Polars/Pandas son más rápidos; Spark mantiene la memori
 
 11 validaciones en OK (esquema, rango de fechas, meses con datos, localidades, nulos, conteos). Problemas del portal detectados y resueltos: archivo de octubre 2024 duplicado de noviembre, fechas mal formadas en jul–ago 2025 y codificaciones mixtas.
 
-## Validación en Databricks
+## Evidencia: validación en Databricks
 
 Ejecución en Databricks Free Edition (serverless): **14 etapas OK, 0 fallidas, 0 errores**. La descarga y la copia a Raw no aplican allí porque parte del CSV consolidado. Resultados publicados en `/Volumes/workspace/default/emergencias123/proyecto_final`.
 
-![Ejecución exitosa en Databricks](https://drive.google.com/file/d/1Bxwo4-uSJki-EeouUUuuP1oNh4oqD78Z/view?usp=drive_link)
+![Captura de la ejecución exitosa en Databricks](img/databricks_ok.png)
+
+Si la imagen no se visualiza, la captura también está disponible en [este enlace de Drive](https://drive.google.com/file/d/1Bxwo4-uSJki-EeouUUuuP1oNh4oqD78Z/view?usp=drive_link).
 
 ## Reproducir los resultados
 `resultados/metricas_finales.json` y `reporte_final_metricas.xlsx` contienen todas las cifras de este README.
