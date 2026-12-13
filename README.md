@@ -70,7 +70,7 @@ Con el volumen actual, Polars/Pandas son más rápidos; Spark mantiene la memori
 
 Ejecución en Databricks Free Edition (serverless): **14 etapas OK, 0 fallidas, 0 errores**. La descarga y la copia a Raw no aplican allí porque parte del CSV consolidado. Resultados publicados en `/Volumes/workspace/default/emergencias123/proyecto_final`.
 
-![Ejecución exitosa en Databricks](img/databricks_ok.png)
+![Ejecución exitosa en Databricks](https://drive.google.com/file/d/1Bxwo4-uSJki-EeouUUuuP1oNh4oqD78Z/view?usp=drive_link)
 
 ## Reproducir los resultados
 `resultados/metricas_finales.json` y `reporte_final_metricas.xlsx` contienen todas las cifras de este README.
