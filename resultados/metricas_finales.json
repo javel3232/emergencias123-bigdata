@@ -1,0 +1,622 @@
+{
+ "entorno": {
+  "entorno": "Google Colab",
+  "spark": "4.0.5",
+  "nucleos": "2",
+  "particiones_shuffle": "6",
+  "ram_gb": "12.7",
+  "delta": "True",
+  "cache": "True",
+  "meses_disponibles": "23",
+  "registros_processed": "234357",
+  "formato_curated": "delta",
+  "modo_rapido": "False",
+  "fecha_ejecucion": "2026-12-13 00:47"
+ },
+ "etapas": [
+  {
+   "etapa": "Ingesta: obtención de archivos mensuales",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 0.37
+  },
+  {
+   "etapa": "Ingesta: copia a la zona Raw (sin modificar)",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 0.65
+  },
+  {
+   "etapa": "Raw → estandarización de archivos (Spark)",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 8.96
+  },
+  {
+   "etapa": "Construcción de tablas de referencia",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 7.55
+  },
+  {
+   "etapa": "Raw → Processed (limpieza, tipos, broadcast joins)",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 42.55
+  },
+  {
+   "etapa": "Validaciones de calidad",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 0.72
+  },
+  {
+   "etapa": "Processed → Curated (agregaciones)",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 2.75
+  },
+  {
+   "etapa": "Optimización A: broadcast join",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 11.1
+  },
+  {
+   "etapa": "Optimización B: caché de DataFrames reutilizados",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 34.5
+  },
+  {
+   "etapa": "Optimización C: proyección de columnas",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 8.1
+  },
+  {
+   "etapa": "Optimización D: particiones de shuffle",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 18.76
+  },
+  {
+   "etapa": "Optimización E: esquemas de partición",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 18.81
+  },
+  {
+   "etapa": "Backend → dashboard: lectura de la tabla curada",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 2.91
+  },
+  {
+   "etapa": "Benchmark: preparación de los volúmenes de prueba",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 10.57
+  },
+  {
+   "etapa": "Benchmark: ejecución Pandas vs Polars vs PySpark",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 138.98
+  },
+  {
+   "etapa": "Exportación del CSV consolidado (entrada para Databricks)",
+   "intento": 1,
+   "estado": "OK",
+   "segundos": 10.13
+  }
+ ],
+ "errores": [],
+ "calidad": [
+  {
+   "grupo": "Esquema",
+   "regla": "Columnas y tipos esperados (schema validation)",
+   "estado": "OK",
+   "detalle": "todas correctas"
+  },
+  {
+   "grupo": "Fechas",
+   "regla": "Rango de fechas dentro del periodo cargado (±2 días de tolerancia)",
+   "estado": "OK",
+   "detalle": "2024-11-01 → 2026-09-30 (esperado 2024-11-01 → 2026-10-02)"
+  },
+  {
+   "grupo": "Fechas",
+   "regla": "Todos los meses cargados tienen datos",
+   "estado": "OK",
+   "detalle": "23 meses con datos de 23 cargados"
+  },
+  {
+   "grupo": "Localidad",
+   "regla": "Códigos de localidad válidos (1–20) ≥ 99,5 %",
+   "estado": "OK",
+   "detalle": "fuera de rango: 0"
+  },
+  {
+   "grupo": "Localidad",
+   "regla": "Registros sin código de localidad ≤ 1 %",
+   "estado": "OK",
+   "detalle": "sin localidad: 624 (0.27 %)"
+  },
+  {
+   "grupo": "Nulos",
+   "regla": "Sin nulos en columnas clave (incidente, fecha, tipo)",
+   "estado": "OK",
+   "detalle": "nulos: 0"
+  },
+  {
+   "grupo": "Nulos",
+   "regla": "Prioridad sin dato ≤ 10 %",
+   "estado": "OK",
+   "detalle": "sin prioridad: 10,215 (4.36 %)"
+  },
+  {
+   "grupo": "Nulos",
+   "regla": "Edad sin dato (informativo, ≤ 50 %)",
+   "estado": "OK",
+   "detalle": "sin edad: 83,252 (35.52 %)"
+  },
+  {
+   "grupo": "Tipos",
+   "regla": "Tipos fuera de los grupos definidos (‘Otros’) ≤ 15 %",
+   "estado": "OK",
+   "detalle": "14,530 (6.20 %)"
+  },
+  {
+   "grupo": "Conteo",
+   "regla": "Registros leídos = procesados + rechazados + día de borde",
+   "estado": "OK",
+   "detalle": "234,502 = 234,357 + 136 + 9"
+  },
+  {
+   "grupo": "Conteo",
+   "regla": "Registros rechazados ≤ 1 %",
+   "estado": "OK",
+   "detalle": "136 (0.058 %)"
+  }
+ ],
+ "rechazos": {
+  "total": 234502,
+  "sin_numero_incidente": 0,
+  "fecha_invalida": 136,
+  "tipo_sin_codigo": 0,
+  "rechazados": 136,
+  "dia_borde_incompleto": 9
+ },
+ "optimizaciones": [
+  {
+   "tecnica": "A. Join con tabla de referencia",
+   "variante": "Sin optimizar: sort-merge join (shuffle de la tabla grande)",
+   "tiempo_s": 1.699,
+   "desv_s": 0.198,
+   "detalle": "plan: SortMergeJoin"
+  },
+  {
+   "tecnica": "A. Join con tabla de referencia",
+   "variante": "Optimizado: broadcast join (tabla pequeña replicada)",
+   "tiempo_s": 0.592,
+   "desv_s": 0.119,
+   "detalle": "plan: BroadcastHashJoin"
+  },
+  {
+   "tecnica": "B. Caché (DataFrame usado en 4 acciones)",
+   "variante": "Sin optimizar: sin caché (se recalcula 4 veces)",
+   "tiempo_s": 2.386,
+   "desv_s": 0.72,
+   "detalle": "4 acciones sobre el mismo DataFrame"
+  },
+  {
+   "tecnica": "B. Caché (DataFrame usado en 4 acciones)",
+   "variante": "Optimizado: cache() + 4 acciones (incluye materializar)",
+   "tiempo_s": 6.087,
+   "desv_s": 0.78,
+   "detalle": "cache() solo en el DataFrame reutilizado"
+  },
+  {
+   "tecnica": "C. Lectura y materialización de columnas",
+   "variante": "Sin optimizar: las 17 columnas",
+   "tiempo_s": 1.366,
+   "desv_s": 0.216,
+   "detalle": "Parquet es columnar: leer todas implica leer todo el archivo"
+  },
+  {
+   "tecnica": "C. Lectura y materialización de columnas",
+   "variante": "Optimizado: solo 9 columnas necesarias",
+   "tiempo_s": 0.554,
+   "desv_s": 0.024,
+   "detalle": "Catalyst ya poda columnas en agregaciones; la proyección explícita evita leer o cachear columnas innecesarias"
+  },
+  {
+   "tecnica": "D. Particiones de shuffle",
+   "variante": "2 particiones (1× núcleos)",
+   "tiempo_s": 1.021,
+   "desv_s": 0.197,
+   "detalle": "núcleos=2 · AQE desactivado durante la prueba"
+  },
+  {
+   "tecnica": "D. Particiones de shuffle",
+   "variante": "4 particiones (2× núcleos)",
+   "tiempo_s": 0.595,
+   "desv_s": 0.02,
+   "detalle": "núcleos=2 · AQE desactivado durante la prueba"
+  },
+  {
+   "tecnica": "D. Particiones de shuffle",
+   "variante": "6 particiones (3× núcleos)",
+   "tiempo_s": 0.713,
+   "desv_s": 0.114,
+   "detalle": "núcleos=2 · AQE desactivado durante la prueba"
+  },
+  {
+   "tecnica": "D. Particiones de shuffle",
+   "variante": "12 particiones (6× núcleos)",
+   "tiempo_s": 0.679,
+   "desv_s": 0.021,
+   "detalle": "núcleos=2 · AQE desactivado durante la prueba"
+  },
+  {
+   "tecnica": "D. Particiones de shuffle",
+   "variante": "200 particiones (por defecto de Spark (200))",
+   "tiempo_s": 1.581,
+   "desv_s": 0.281,
+   "detalle": "núcleos=2 · AQE desactivado durante la prueba"
+  }
+ ],
+ "particionamiento": [
+  {
+   "esquema": "sin_particion",
+   "columnas": "-",
+   "escritura_s": 1.2,
+   "n_archivos": 1,
+   "tamano_total_mb": 4.24,
+   "tamano_medio_kb": 4240.4,
+   "Q1 un mes": 0.15,
+   "Q2 localidad + mes": 0.131,
+   "Q3 todo el periodo": 0.121,
+   "tiempo_medio_consultas_s": 0.134
+  },
+  {
+   "esquema": "anio_mes",
+   "columnas": "anio, mes",
+   "escritura_s": 1.76,
+   "n_archivos": 23,
+   "tamano_total_mb": 4.46,
+   "tamano_medio_kb": 193.9,
+   "Q1 un mes": 0.157,
+   "Q2 localidad + mes": 0.147,
+   "Q3 todo el periodo": 0.161,
+   "tiempo_medio_consultas_s": 0.155
+  },
+  {
+   "esquema": "anio_mes_localidad",
+   "columnas": "anio, mes, localidad",
+   "escritura_s": 6.87,
+   "n_archivos": 459,
+   "tamano_total_mb": 7.37,
+   "tamano_medio_kb": 16.1,
+   "Q1 un mes": 0.264,
+   "Q2 localidad + mes": 0.23,
+   "Q3 todo el periodo": 0.65,
+   "tiempo_medio_consultas_s": 0.381
+  }
+ ],
+ "benchmark_resumen": [
+  {
+   "motor": "Pandas",
+   "escala": "25 % (6 meses)",
+   "factor": 0.25,
+   "filas": 66129,
+   "tiempo_s": 0.0936,
+   "desv_s": 0.0029,
+   "mem_pico_pct": 34.4,
+   "mem_base_pct": 34.4,
+   "mem_delta_pct": 0.0,
+   "filas_por_s": 706216.0
+  },
+  {
+   "motor": "Polars",
+   "escala": "25 % (6 meses)",
+   "factor": 0.25,
+   "filas": 66129,
+   "tiempo_s": 0.0325,
+   "desv_s": 0.0017,
+   "mem_pico_pct": 34.5,
+   "mem_base_pct": 34.4667,
+   "mem_delta_pct": 0.0333,
+   "filas_por_s": 2033613.0
+  },
+  {
+   "motor": "PySpark",
+   "escala": "25 % (6 meses)",
+   "factor": 0.25,
+   "filas": 66129,
+   "tiempo_s": 0.7799,
+   "desv_s": 0.1102,
+   "mem_pico_pct": 34.7,
+   "mem_base_pct": 34.4667,
+   "mem_delta_pct": 0.2333,
+   "filas_por_s": 84792.0
+  },
+  {
+   "motor": "Pandas",
+   "escala": "50 % (12 meses)",
+   "factor": 0.5,
+   "filas": 129507,
+   "tiempo_s": 0.1653,
+   "desv_s": 0.0068,
+   "mem_pico_pct": 34.7,
+   "mem_base_pct": 34.7,
+   "mem_delta_pct": 0.0,
+   "filas_por_s": 783592.0
+  },
+  {
+   "motor": "Polars",
+   "escala": "50 % (12 meses)",
+   "factor": 0.5,
+   "filas": 129507,
+   "tiempo_s": 0.0698,
+   "desv_s": 0.0127,
+   "mem_pico_pct": 34.9,
+   "mem_base_pct": 34.7333,
+   "mem_delta_pct": 0.1667,
+   "filas_por_s": 1856469.0
+  },
+  {
+   "motor": "PySpark",
+   "escala": "50 % (12 meses)",
+   "factor": 0.5,
+   "filas": 129507,
+   "tiempo_s": 1.2232,
+   "desv_s": 0.2588,
+   "mem_pico_pct": 35.1,
+   "mem_base_pct": 33.2,
+   "mem_delta_pct": 1.9,
+   "filas_por_s": 105877.0
+  },
+  {
+   "motor": "Pandas",
+   "escala": "75 % (17 meses)",
+   "factor": 0.75,
+   "filas": 179125,
+   "tiempo_s": 0.218,
+   "desv_s": 0.0036,
+   "mem_pico_pct": 32.1,
+   "mem_base_pct": 32.1,
+   "mem_delta_pct": 0.0,
+   "filas_por_s": 821752.0
+  },
+  {
+   "motor": "Polars",
+   "escala": "75 % (17 meses)",
+   "factor": 0.75,
+   "filas": 179125,
+   "tiempo_s": 0.0909,
+   "desv_s": 0.0092,
+   "mem_pico_pct": 32.1,
+   "mem_base_pct": 32.1,
+   "mem_delta_pct": 0.0,
+   "filas_por_s": 1969934.0
+  },
+  {
+   "motor": "PySpark",
+   "escala": "75 % (17 meses)",
+   "factor": 0.75,
+   "filas": 179125,
+   "tiempo_s": 1.5694,
+   "desv_s": 0.3212,
+   "mem_pico_pct": 32.6,
+   "mem_base_pct": 32.1333,
+   "mem_delta_pct": 0.4667,
+   "filas_por_s": 114134.0
+  },
+  {
+   "motor": "Pandas",
+   "escala": "100 % (23 meses)",
+   "factor": 1.0,
+   "filas": 234357,
+   "tiempo_s": 0.2872,
+   "desv_s": 0.005,
+   "mem_pico_pct": 32.4,
+   "mem_base_pct": 32.3,
+   "mem_delta_pct": 0.1,
+   "filas_por_s": 815943.0
+  },
+  {
+   "motor": "Polars",
+   "escala": "100 % (23 meses)",
+   "factor": 1.0,
+   "filas": 234357,
+   "tiempo_s": 0.1176,
+   "desv_s": 0.0081,
+   "mem_pico_pct": 32.4,
+   "mem_base_pct": 32.4,
+   "mem_delta_pct": 0.0,
+   "filas_por_s": 1993651.0
+  },
+  {
+   "motor": "PySpark",
+   "escala": "100 % (23 meses)",
+   "factor": 1.0,
+   "filas": 234357,
+   "tiempo_s": 1.8797,
+   "desv_s": 0.4148,
+   "mem_pico_pct": 33.3,
+   "mem_base_pct": 32.6667,
+   "mem_delta_pct": 0.6333,
+   "filas_por_s": 124680.0
+  },
+  {
+   "motor": "Pandas",
+   "escala": "×5 (réplicas)",
+   "factor": 5.0,
+   "filas": 1171785,
+   "tiempo_s": 1.0651,
+   "desv_s": 0.0028,
+   "mem_pico_pct": 34.5,
+   "mem_base_pct": 32.9,
+   "mem_delta_pct": 1.6,
+   "filas_por_s": 1100144.0
+  },
+  {
+   "motor": "Polars",
+   "escala": "×5 (réplicas)",
+   "factor": 5.0,
+   "filas": 1171785,
+   "tiempo_s": 0.3697,
+   "desv_s": 0.0452,
+   "mem_pico_pct": 34.8,
+   "mem_base_pct": 33.7,
+   "mem_delta_pct": 1.1,
+   "filas_por_s": 3169609.0
+  },
+  {
+   "motor": "PySpark",
+   "escala": "×5 (réplicas)",
+   "factor": 5.0,
+   "filas": 1171785,
+   "tiempo_s": 3.8734,
+   "desv_s": 0.1317,
+   "mem_pico_pct": 33.2,
+   "mem_base_pct": 33.15,
+   "mem_delta_pct": 0.05,
+   "filas_por_s": 302522.0
+  },
+  {
+   "motor": "Pandas",
+   "escala": "×10 (réplicas)",
+   "factor": 10.0,
+   "filas": 2343570,
+   "tiempo_s": 1.9135,
+   "desv_s": 0.0113,
+   "mem_pico_pct": 36.9,
+   "mem_base_pct": 32.75,
+   "mem_delta_pct": 4.15,
+   "filas_por_s": 1224775.0
+  },
+  {
+   "motor": "Polars",
+   "escala": "×10 (réplicas)",
+   "factor": 10.0,
+   "filas": 2343570,
+   "tiempo_s": 0.919,
+   "desv_s": 0.0931,
+   "mem_pico_pct": 35.2,
+   "mem_base_pct": 33.15,
+   "mem_delta_pct": 2.05,
+   "filas_por_s": 2550220.0
+  },
+  {
+   "motor": "PySpark",
+   "escala": "×10 (réplicas)",
+   "factor": 10.0,
+   "filas": 2343570,
+   "tiempo_s": 6.9493,
+   "desv_s": 1.0371,
+   "mem_pico_pct": 32.8,
+   "mem_base_pct": 32.65,
+   "mem_delta_pct": 0.15,
+   "filas_por_s": 337240.0
+  },
+  {
+   "motor": "Pandas",
+   "escala": "×20 (réplicas)",
+   "factor": 20.0,
+   "filas": 4687140,
+   "tiempo_s": 4.2638,
+   "desv_s": 0.3673,
+   "mem_pico_pct": 39.5,
+   "mem_base_pct": 32.2,
+   "mem_delta_pct": 7.3,
+   "filas_por_s": 1099296.0
+  },
+  {
+   "motor": "Polars",
+   "escala": "×20 (réplicas)",
+   "factor": 20.0,
+   "filas": 4687140,
+   "tiempo_s": 0.9212,
+   "desv_s": 0.0791,
+   "mem_pico_pct": 34.1,
+   "mem_base_pct": 32.35,
+   "mem_delta_pct": 1.75,
+   "filas_por_s": 5088287.0
+  },
+  {
+   "motor": "PySpark",
+   "escala": "×20 (réplicas)",
+   "factor": 20.0,
+   "filas": 4687140,
+   "tiempo_s": 12.4739,
+   "desv_s": 0.0991,
+   "mem_pico_pct": 32.1,
+   "mem_base_pct": 31.9,
+   "mem_delta_pct": 0.2,
+   "filas_por_s": 375756.0
+  }
+ ],
+ "escalabilidad": {
+  "pendiente": {
+   "Pandas": {
+    "seg_por_millon_filas": 0.89,
+    "costo_fijo_s": -0.0
+   },
+   "Polars": {
+    "seg_por_millon_filas": 0.18,
+    "costo_fijo_s": 0.2
+   },
+   "PySpark": {
+    "seg_por_millon_filas": 2.4,
+    "costo_fijo_s": 1.23
+   }
+  },
+  "cruce_filas": null,
+  "bytes_fila_pandas_medidos": 197.4,
+  "bytes_fila_pandas_usados": 450.0,
+  "limite_pandas_filas": 22526930,
+  "limite_pandas_anios": 184.2
+ },
+ "proyecciones": [
+  {
+   "horizonte": "1 año(s)",
+   "filas": 122273,
+   "tiempo_Pandas_s": 0.1,
+   "tiempo_Polars_s": 0.2,
+   "tiempo_PySpark_s": 1.5,
+   "RAM_Pandas_GB": 0.06,
+   "Pandas_cabe_en_RAM": "Sí"
+  },
+  {
+   "horizonte": "2 año(s)",
+   "filas": 244546,
+   "tiempo_Pandas_s": 0.2,
+   "tiempo_Polars_s": 0.2,
+   "tiempo_PySpark_s": 1.8,
+   "RAM_Pandas_GB": 0.11,
+   "Pandas_cabe_en_RAM": "Sí"
+  },
+  {
+   "horizonte": "5 año(s)",
+   "filas": 611366,
+   "tiempo_Pandas_s": 0.5,
+   "tiempo_Polars_s": 0.3,
+   "tiempo_PySpark_s": 2.7,
+   "RAM_Pandas_GB": 0.28,
+   "Pandas_cabe_en_RAM": "Sí"
+  },
+  {
+   "horizonte": "10 año(s)",
+   "filas": 1222732,
+   "tiempo_Pandas_s": 1.1,
+   "tiempo_Polars_s": 0.4,
+   "tiempo_PySpark_s": 4.2,
+   "RAM_Pandas_GB": 0.55,
+   "Pandas_cabe_en_RAM": "Sí"
+  }
+ ],
+ "inconsistencias_motores": 0
+}

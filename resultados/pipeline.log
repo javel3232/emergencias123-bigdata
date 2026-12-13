@@ -1,0 +1,89 @@
+2026-12-13 00:41:40 | INFO    | Logging configurado (INFO / WARNING / ERROR) → /content/pf_work/pipeline.log
+2026-12-13 00:41:40 | INFO    | Se reutiliza la sesión de Spark existente
+2026-12-13 00:41:45 | INFO    | Spark 4.0.5 · núcleos=2 · particiones de shuffle=6 (3×núcleos) · Delta=sí · cache()=sí
+2026-12-13 00:41:45 | INFO    | ▶ Ingesta: obtención de archivos mensuales (intento 1/2)
+2026-12-13 00:41:46 | WARNING | 2024-10: el archivo del portal es idéntico al de 2024-11 (contenido de 2024-11); se descarta para no duplicar registros
+2026-12-13 00:41:46 | WARNING | Meses no disponibles (1): ['2024-10']. Se continúa con el máximo disponible (23 de 24 meses). Para completarlos: descárgalos del portal y súbelos a /content/drive/MyDrive/BigData_Emergencias_123/descargas_portal/AAAA-MM.csv
+2026-12-13 00:41:46 | INFO    | ✔ Ingesta: obtención de archivos mensuales completada en 0.4 s
+2026-12-13 00:41:46 | INFO    | ▶ Ingesta: copia a la zona Raw (sin modificar) (intento 1/2)
+2026-12-13 00:41:46 | INFO    | ✔ Ingesta: copia a la zona Raw (sin modificar) completada en 0.7 s
+2026-12-13 00:41:46 | INFO    | Zona Raw lista: 23 archivo(s) · meses disponibles: 23
+2026-12-13 00:41:47 | INFO    | ▶ Raw → estandarización de archivos (Spark) (intento 1/2)
+2026-12-13 00:41:55 | INFO    | ✔ Raw → estandarización de archivos (Spark) completada en 9.0 s
+2026-12-13 00:41:58 | INFO    | Esquema estándar: 11 columnas · particiones de lectura: 23
+2026-12-13 00:41:58 | INFO    | ▶ Construcción de tablas de referencia (intento 1/2)
+2026-12-13 00:42:06 | WARNING | Códigos de tipo unificados por caracteres dañados: {'CONVULSION': 'CONVULSIaN', 'CONVULSIiN': 'CONVULSIaN'}
+2026-12-13 00:42:06 | INFO    | ✔ Construcción de tablas de referencia completada en 7.5 s
+2026-12-13 00:42:06 | INFO    | Referencias: 49 códigos originales → 47 tipos · 20 localidades (ambas se cruzan con broadcast join)
+2026-12-13 00:42:06 | INFO    | ▶ Raw → Processed (limpieza, tipos, broadcast joins) (intento 1/2)
+2026-12-13 00:42:26 | WARNING | Días de borde incompletos excluidos: ['1910-01-01', '2026-10-01'] (9 registros)
+2026-12-13 00:42:48 | INFO    | ✔ Raw → Processed (limpieza, tipos, broadcast joins) completada en 42.6 s
+2026-12-13 00:42:49 | INFO    | Processed: 234,357 registros válidos · rechazados: 136 · ruta /content/pf_work/processed/emergencias
+2026-12-13 00:42:49 | INFO    | ▶ Validaciones de calidad (intento 1/1)
+2026-12-13 00:42:49 | INFO    | ✔ Validaciones de calidad completada en 0.7 s
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Columnas y tipos esperados (schema validation) → todas correctas
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Rango de fechas dentro del periodo cargado (±2 días de tolerancia) → 2024-11-01 → 2026-09-30 (esperado 2024-11-01 → 2026-10-02)
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Todos los meses cargados tienen datos → 23 meses con datos de 23 cargados
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Códigos de localidad válidos (1–20) ≥ 99,5 % → fuera de rango: 0
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Registros sin código de localidad ≤ 1 % → sin localidad: 624 (0.27 %)
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Sin nulos en columnas clave (incidente, fecha, tipo) → nulos: 0
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Prioridad sin dato ≤ 10 % → sin prioridad: 10,215 (4.36 %)
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Edad sin dato (informativo, ≤ 50 %) → sin edad: 83,252 (35.52 %)
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Tipos fuera de los grupos definidos (‘Otros’) ≤ 15 % → 14,530 (6.20 %)
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Registros leídos = procesados + rechazados + día de borde → 234,502 = 234,357 + 136 + 9
+2026-12-13 00:42:49 | INFO    | Calidad [OK] Registros rechazados ≤ 1 % → 136 (0.058 %)
+2026-12-13 00:42:49 | INFO    | ▶ Processed → Curated (agregaciones) (intento 1/2)
+2026-12-13 00:42:52 | INFO    | ✔ Processed → Curated (agregaciones) completada en 2.8 s
+2026-12-13 00:42:54 | INFO    | Curated · cubo_llamadas: 210,390 filas (delta)
+2026-12-13 00:42:56 | INFO    | Curated · resumen_mensual: 23 filas (delta)
+2026-12-13 00:42:59 | INFO    | Curated · perfil_hora_dia: 168 filas (delta)
+2026-12-13 00:43:09 | INFO    | Dataset de ablación: 2,343,570 filas (10× el real)
+2026-12-13 00:43:09 | INFO    | ▶ Optimización A: broadcast join (intento 1/1)
+2026-12-13 00:43:20 | INFO    | ✔ Optimización A: broadcast join completada en 11.1 s
+2026-12-13 00:43:20 | INFO    | ▶ Optimización B: caché de DataFrames reutilizados (intento 1/1)
+2026-12-13 00:43:55 | INFO    | ✔ Optimización B: caché de DataFrames reutilizados completada en 34.5 s
+2026-12-13 00:43:55 | INFO    | ▶ Optimización C: proyección de columnas (intento 1/1)
+2026-12-13 00:44:03 | INFO    | ✔ Optimización C: proyección de columnas completada en 8.1 s
+2026-12-13 00:44:03 | INFO    | ▶ Optimización D: particiones de shuffle (intento 1/1)
+2026-12-13 00:44:22 | INFO    | ✔ Optimización D: particiones de shuffle completada en 18.8 s
+2026-12-13 00:44:22 | INFO    | ▶ Optimización E: esquemas de partición (intento 1/1)
+2026-12-13 00:44:40 | INFO    | ✔ Optimización E: esquemas de partición completada en 18.8 s
+2026-12-13 00:44:40 | INFO    | Esquema de partición recomendado por la medición: anio_mes (criterio: menor tiempo medio de consultas con archivos de al menos 100 KB). Esquema usado en Processed: anio_mes
+2026-12-13 00:44:40 | INFO    | ▶ Backend → dashboard: lectura de la tabla curada (intento 1/3)
+2026-12-13 00:44:43 | INFO    | ✔ Backend → dashboard: lectura de la tabla curada completada en 2.9 s
+2026-12-13 00:44:43 | INFO    | Cubo cargado en el dashboard: 210,390 filas agregadas = 234,357 llamadas
+2026-12-13 00:44:44 | INFO    | Funciones del dashboard listas
+2026-12-13 00:44:46 | INFO    | Dashboard guardado como HTML estático en resultados/dashboard_snapshot.html
+2026-12-13 00:44:46 | INFO    | ▶ Benchmark: preparación de los volúmenes de prueba (intento 1/1)
+2026-12-13 00:44:56 | INFO    | ✔ Benchmark: preparación de los volúmenes de prueba completada en 10.6 s
+2026-12-13 00:44:56 | INFO    | ▶ Benchmark: ejecución Pandas vs Polars vs PySpark (intento 1/1)
+2026-12-13 00:45:02 | INFO    | Benchmark · Pandas   · 25 % (6 meses)         ·     66,129 filas
+2026-12-13 00:45:03 | INFO    | Benchmark · Polars   · 25 % (6 meses)         ·     66,129 filas
+2026-12-13 00:45:08 | INFO    | Benchmark · PySpark  · 25 % (6 meses)         ·     66,129 filas
+2026-12-13 00:45:09 | INFO    | Benchmark · Pandas   · 50 % (12 meses)        ·    129,507 filas
+2026-12-13 00:45:10 | INFO    | Benchmark · Polars   · 50 % (12 meses)        ·    129,507 filas
+2026-12-13 00:45:18 | INFO    | Benchmark · PySpark  · 50 % (12 meses)        ·    129,507 filas
+2026-12-13 00:45:19 | INFO    | Benchmark · Pandas   · 75 % (17 meses)        ·    179,125 filas
+2026-12-13 00:45:21 | INFO    | Benchmark · Polars   · 75 % (17 meses)        ·    179,125 filas
+2026-12-13 00:45:29 | INFO    | Benchmark · PySpark  · 75 % (17 meses)        ·    179,125 filas
+2026-12-13 00:45:31 | INFO    | Benchmark · Pandas   · 100 % (23 meses)       ·    234,357 filas
+2026-12-13 00:45:32 | INFO    | Benchmark · Polars   · 100 % (23 meses)       ·    234,357 filas
+2026-12-13 00:45:42 | INFO    | Benchmark · PySpark  · 100 % (23 meses)       ·    234,357 filas
+2026-12-13 00:45:45 | INFO    | Benchmark · Pandas   · ×5 (réplicas)          ·  1,171,785 filas
+2026-12-13 00:45:46 | INFO    | Benchmark · Polars   · ×5 (réplicas)          ·  1,171,785 filas
+2026-12-13 00:45:59 | INFO    | Benchmark · PySpark  · ×5 (réplicas)          ·  1,171,785 filas
+2026-12-13 00:46:03 | INFO    | Benchmark · Pandas   · ×10 (réplicas)         ·  2,343,570 filas
+2026-12-13 00:46:06 | INFO    | Benchmark · Polars   · ×10 (réplicas)         ·  2,343,570 filas
+2026-12-13 00:46:26 | INFO    | Benchmark · PySpark  · ×10 (réplicas)         ·  2,343,570 filas
+2026-12-13 00:46:36 | INFO    | Benchmark · Pandas   · ×20 (réplicas)         ·  4,687,140 filas
+2026-12-13 00:46:38 | INFO    | Benchmark · Polars   · ×20 (réplicas)         ·  4,687,140 filas
+2026-12-13 00:47:15 | INFO    | Benchmark · PySpark  · ×20 (réplicas)         ·  4,687,140 filas
+2026-12-13 00:47:15 | INFO    | ✔ Benchmark: ejecución Pandas vs Polars vs PySpark completada en 139.0 s
+2026-12-13 00:47:15 | INFO    | Consistencia entre motores: OK (mismos resultados)
+2026-12-13 00:47:17 | INFO    | Escalabilidad: cruce Spark<Pandas en no alcanzado en las escalas probadas filas · límite estimado de Pandas ≈ 22,526,930 filas (≈ 184.2 años de datos)
+2026-12-13 00:47:17 | INFO    | ▶ Exportación del CSV consolidado (entrada para Databricks) (intento 1/2)
+2026-12-13 00:47:27 | INFO    | ✔ Exportación del CSV consolidado (entrada para Databricks) completada en 10.1 s
+2026-12-13 00:47:27 | INFO    | Reportes generados en /content/pf_work/resultados
+2026-12-13 00:47:27 | INFO    | ▶ Publicación de resultados (intento 1/2)
+2026-12-13 00:47:29 | INFO    | Resultados publicados en /content/drive/MyDrive/BigData_Emergencias_123/proyecto_final
+2026-12-13 00:47:29 | INFO    | ✔ Publicación de resultados completada en 2.0 s
